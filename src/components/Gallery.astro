@@ -16,146 +16,136 @@ const items = images.map((image, index) => {
   const itemAlt = alts?.[file]?.trim() || `${alt} ${index + 1}`
   return { ...image, alt: itemAlt }
 })
-const total = items.length
-const first = items[0]
 ---
 
-<section class="mt-12" aria-labelledby="gallery-title" data-gallery>
+<section class="mt-12" aria-labelledby="gallery-title">
   <h2 id="gallery-title" class="font-display text-2xl font-semibold tracking-[-0.02em] text-ink">
     {heading}
   </h2>
-  <ul class="mt-5 grid grid-cols-2 gap-3 md:grid-cols-3">
+  <ul
+    class="mt-5 grid grid-cols-1 gap-4 md:grid-cols-2"
+    data-pswp-gallery
+    data-pswp-close={lightbox.close}
+    data-pswp-zoom={lightbox.zoom}
+    data-pswp-prev={lightbox.previous}
+    data-pswp-next={lightbox.next}
+    data-pswp-of={lightbox.of}
+  >
     {
-      items.map((image, index) => (
-        <li>
-          <button
-            type="button"
-            class="block w-full rounded-[12px]"
-            data-lightbox-open
-            data-index={index}
-            aria-label={image.alt}
-          >
-            <img
-              src={image.src}
-              alt={image.alt}
-              width={image.width}
-              height={image.height}
-              sizes="(min-width: 72rem) 253px, (min-width: 64rem) calc((100vw - 24.5rem) / 3), (min-width: 48rem) calc((100vw - 3.5rem) / 3), calc((100vw - 2.75rem) / 2)"
-              loading="lazy"
-              decoding="async"
-              class="aspect-[16/10] w-full rounded-[12px] border border-rule object-cover"
-            />
-          </button>
-        </li>
-      ))
+      items.map((image, index) => {
+        const isFeatured = index === 0
+        return (
+          <li class:list={[isFeatured && "md:col-span-2"]}>
+            <a
+              href={image.src}
+              data-pswp-width={image.width}
+              data-pswp-height={image.height}
+              class="gallery-thumb block overflow-hidden rounded-[12px] border border-rule bg-surface"
+            >
+              <img
+                src={image.src}
+                alt={image.alt}
+                width={image.width}
+                height={image.height}
+                sizes={
+                  isFeatured
+                    ? "(min-width: 72rem) 784px, (min-width: 64rem) calc(100vw - 23rem), calc(100vw - 2rem)"
+                    : "(min-width: 72rem) 384px, (min-width: 64rem) calc((100vw - 24rem) / 2), (min-width: 48rem) calc((100vw - 3rem) / 2), calc(100vw - 2rem)"
+                }
+                loading="lazy"
+                decoding="async"
+                class="block h-auto w-full object-contain"
+              />
+            </a>
+          </li>
+        )
+      })
     }
   </ul>
-
-  {
-    first && (
-      <dialog class="lightbox" data-lightbox data-of={lightbox.of} aria-labelledby="gallery-title">
-        <div class="lightbox-figure">
-          <img
-            data-lightbox-image
-            alt=""
-            width={first.width}
-            height={first.height}
-            loading="lazy"
-            decoding="async"
-          />
-          <div class="lightbox-controls">
-            <button type="button" data-lightbox-prev disabled>
-              {lightbox.previous}
-            </button>
-            <p class="min-w-16 text-center font-mono text-xs tracking-[0.08em]" data-lightbox-counter aria-live="polite">
-              1 {lightbox.of} {total}
-            </p>
-            <button type="button" data-lightbox-next disabled={total <= 1}>
-              {lightbox.next}
-            </button>
-            <button type="button" data-lightbox-close>{lightbox.close}</button>
-          </div>
-        </div>
-      </dialog>
-    )
-  }
 </section>
 
 <script>
-  document.querySelectorAll<HTMLElement>("[data-gallery]").forEach((gallery) => {
-    const dialog = gallery.querySelector<HTMLDialogElement>("[data-lightbox]")
-    const image = gallery.querySelector<HTMLImageElement>("[data-lightbox-image]")
-    const counter = gallery.querySelector<HTMLElement>("[data-lightbox-counter]")
-    const prev = gallery.querySelector<HTMLButtonElement>("[data-lightbox-prev]")
-    const next = gallery.querySelector<HTMLButtonElement>("[data-lightbox-next]")
-    const close = gallery.querySelector<HTMLButtonElement>("[data-lightbox-close]")
-    const buttons = [...gallery.querySelectorAll<HTMLButtonElement>("[data-lightbox-open]")]
-    if (!dialog || !image || buttons.length === 0) return
+  import PhotoSwipeLightbox from "photoswipe/lightbox"
+  import "photoswipe/style.css"
 
-    const ofWord = dialog.dataset.of ?? ""
-    let index = 0
-    let opener: HTMLButtonElement | null = null
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)")
 
-    const render = (nextIndex: number) => {
-      const button = buttons[nextIndex]
-      const source = button?.querySelector("img")
-      if (!button || !source) return
-      index = nextIndex
-      image.src = source.getAttribute("src") ?? ""
-      image.alt = source.alt
-      const width = source.getAttribute("width")
-      const height = source.getAttribute("height")
-      if (width) image.width = Number(width)
-      if (height) image.height = Number(height)
-      if (counter) counter.textContent = `${index + 1} ${ofWord} ${buttons.length}`
-      const wasPrevFocused = document.activeElement === prev
-      const wasNextFocused = document.activeElement === next
-      if (prev) prev.disabled = index === 0
-      if (next) next.disabled = index === buttons.length - 1
-      if (wasPrevFocused && prev?.disabled) {
-        if (next && !next.disabled) next.focus()
-        else close?.focus()
-      } else if (wasNextFocused && next?.disabled) {
-        if (prev && !prev.disabled) prev.focus()
-        else close?.focus()
+  document.querySelectorAll<HTMLElement>("[data-pswp-gallery]").forEach((galleryEl) => {
+    if (galleryEl.dataset.pswpReady === "true") return
+    galleryEl.dataset.pswpReady = "true"
+
+    const ofWord = galleryEl.dataset.pswpOf?.trim()
+    const lightbox = new PhotoSwipeLightbox({
+      gallery: galleryEl,
+      children: "a[data-pswp-width][data-pswp-height]",
+      pswpModule: () => import("photoswipe"),
+      mainClass: "pswp--portfolio",
+      bgOpacity: 0.92,
+      padding: { top: 20, bottom: 56, left: 20, right: 20 },
+      zoom: true,
+      initialZoomLevel: "fit",
+      secondaryZoomLevel: 1,
+      maxZoomLevel: 2,
+      counter: true,
+      arrowKeys: true,
+      escKey: true,
+      trapFocus: true,
+      returnFocus: true,
+      showHideAnimationType: reducedMotion.matches ? "none" : "zoom",
+      closeTitle: galleryEl.dataset.pswpClose || undefined,
+      zoomTitle: galleryEl.dataset.pswpZoom || undefined,
+      arrowPrevTitle: galleryEl.dataset.pswpPrev || undefined,
+      arrowNextTitle: galleryEl.dataset.pswpNext || undefined,
+      indexIndicatorSep: ofWord ? ` ${ofWord} ` : " / ",
+    })
+
+    let openedLink: HTMLElement | null = null
+
+    lightbox.on("beforeOpen", () => {
+      const isReduced = reducedMotion.matches
+      if (lightbox.pswp) {
+        lightbox.pswp.options.showHideAnimationType = isReduced ? "none" : "zoom"
+        lightbox.pswp.options.zoomAnimationDuration = isReduced ? 0 : 333
       }
-    }
+    })
 
-    buttons.forEach((button, buttonIndex) => {
-      button.addEventListener("click", () => {
-        opener = button
-        render(buttonIndex)
-        dialog.showModal()
+    lightbox.on("firstUpdate", () => {
+      const el = lightbox.pswp?.currSlide?.data.element
+      openedLink = el instanceof HTMLElement ? el : null
+    })
+
+    lightbox.on("uiRegister", () => {
+      lightbox.pswp?.ui?.registerElement({
+        name: "custom-caption",
+        className: "pswp__custom-caption pswp__hide-on-close",
+        order: 9,
+        isButton: false,
+        appendTo: "root",
+        html: "",
+        onInit: (el, pswp) => {
+          const updateCaption = () => {
+            const currSlideElement = pswp.currSlide?.data.element
+            const alt =
+              currSlideElement?.querySelector("img")?.getAttribute("alt")?.trim() ||
+              pswp.currSlide?.data.alt?.trim() ||
+              ""
+            el.textContent = alt
+            el.hidden = !alt
+          }
+          pswp.on("change", updateCaption)
+          updateCaption()
+        },
       })
     })
 
-    prev?.addEventListener("click", () => {
-      if (index > 0) render(index - 1)
-    })
-    next?.addEventListener("click", () => {
-      if (index < buttons.length - 1) render(index + 1)
-    })
-    close?.addEventListener("click", () => dialog.close())
-
-    dialog.addEventListener("click", (event) => {
-      if (event.target === dialog) dialog.close()
-    })
-
-    dialog.addEventListener("close", () => {
-      const target = opener
-      opener = null
-      target?.focus()
-    })
-
-    dialog.addEventListener("keydown", (event) => {
-      if (event.key === "ArrowLeft" && index > 0) {
-        event.preventDefault()
-        render(index - 1)
-      }
-      if (event.key === "ArrowRight" && index < buttons.length - 1) {
-        event.preventDefault()
-        render(index + 1)
+    lightbox.on("destroy", () => {
+      const target = openedLink
+      openedLink = null
+      if (target && document.activeElement !== target) {
+        target.focus({ preventScroll: true })
       }
     })
+
+    lightbox.init()
   })
 </script>

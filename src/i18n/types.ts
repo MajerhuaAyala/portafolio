@@ -135,6 +135,6 @@ export interface Dictionary {
     openMenu: string;
     closeMenu: string;
     theme: { label: string; light: string; dark: string; system: string };
-    lightbox: { close: string; previous: string; next: string; of: string };
+    lightbox: { close: string; previous: string; next: string; of: string; zoom: string };
   };
 }

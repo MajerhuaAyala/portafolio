@@ -569,6 +569,7 @@ export const es: Dictionary = {
       previous: 'Anterior',
       next: 'Siguiente',
       of: 'de',
+      zoom: 'Ampliar',
     },
   },
 };
