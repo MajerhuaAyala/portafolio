@@ -481,6 +481,7 @@ export const en: Dictionary = {
     text: 'If you need someone to own the backend and work with the team, email me.',
     email: 'marcelino.majerhua@gmail.com',
     linkedinUrl: 'https://linkedin.com/in/majerhua',
+    githubUrl: 'https://github.com/MajerhuaAyala',
     cvFile: 'cv/marcelino-majerhua-ayala-cv-en.pdf',
     location: 'Lima, Peru',
   },
@@ -489,6 +490,8 @@ export const en: Dictionary = {
   },
   ui: {
     language: 'English',
+    languageNav: 'Language',
+    mainNav: 'Main',
     switchTo: 'Switch to Spanish',
     skipToContent: 'Skip to content',
     openMenu: 'Open menu',

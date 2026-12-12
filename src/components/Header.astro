@@ -24,8 +24,8 @@ const links = [
 ]
 
 const localeLinks = [
-  { code: "es" as const, label: "ES" },
-  { code: "en" as const, label: "EN" },
+  { code: "es" as const, label: "ES", name: "Español" },
+  { code: "en" as const, label: "EN", name: "English" },
 ]
 ---
 
@@ -41,7 +41,7 @@ const localeLinks = [
       MMA
     </a>
 
-    <nav class="hidden items-center gap-x-4 lg:flex">
+    <nav class="hidden items-center gap-x-4 lg:flex" aria-label={dict.ui.mainNav}>
       {
         links.map((link) => (
           <a
@@ -55,7 +55,7 @@ const localeLinks = [
     </nav>
 
     <div class="ml-auto flex items-center gap-2 sm:gap-3">
-      <nav aria-label={dict.ui.language} class="flex items-center gap-1 font-mono text-xs font-medium">
+      <nav aria-label={dict.ui.languageNav} class="flex items-center gap-1 font-mono text-xs font-medium">
         {
           localeLinks.map((item, index) => (
             <>
@@ -70,9 +70,9 @@ const localeLinks = [
                 lang={item.code}
                 data-set-lang={item.code}
                 aria-current={locale === item.code ? "true" : undefined}
-                aria-label={`${dict.ui.switchTo} ${item.label}`}
+                aria-label={locale === item.code ? item.name : `${item.name}, ${dict.ui.switchTo}`}
                 class:list={[
-                  "px-0.5 tracking-[0.08em]",
+                  "inline-flex min-h-6 min-w-6 items-center justify-center px-0.5 tracking-[0.08em]",
                   locale === item.code ? "text-ink" : "text-slate hover:text-ink",
                 ]}
               >
@@ -136,7 +136,7 @@ const localeLinks = [
       </button>
     </div>
   </div>
-  <nav id="mobile-nav" class="mobile-nav-panel lg:hidden" hidden>
+  <nav id="mobile-nav" class="mobile-nav-panel lg:hidden" hidden aria-label={dict.ui.mainNav}>
     <ul class="shell flex flex-col py-2">
       {
         links.map((link) => (

@@ -113,12 +113,15 @@ export interface Dictionary {
     text: string;
     email: string;
     linkedinUrl: string;
+    githubUrl: string;
     cvFile: string;
     location: string;
   };
   footer: { rights: string };
   ui: {
     language: string;
+    languageNav: string;
+    mainNav: string;
     switchTo: string;
     skipToContent: string;
     openMenu: string;
