@@ -491,6 +491,8 @@ export const en: Dictionary = {
     language: 'English',
     switchTo: 'Switch to Spanish',
     skipToContent: 'Skip to content',
+    openMenu: 'Open menu',
+    closeMenu: 'Close menu',
     theme: {
       label: 'Choose theme',
       light: 'Light',

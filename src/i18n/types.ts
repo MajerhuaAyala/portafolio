@@ -121,6 +121,8 @@ export interface Dictionary {
     language: string;
     switchTo: string;
     skipToContent: string;
+    openMenu: string;
+    closeMenu: string;
     theme: { label: string; light: string; dark: string; system: string };
     lightbox: { close: string; previous: string; next: string; of: string };
   };

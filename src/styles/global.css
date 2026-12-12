@@ -346,6 +346,60 @@ html.js .hl.is-drawn {
   }
 }
 
+.mobile-nav-toggle[aria-expanded="true"] {
+  background: var(--color-surface);
+}
+
+.mobile-nav-toggle [data-menu-icon="close"],
+.mobile-nav-toggle[aria-expanded="true"] [data-menu-icon="open"] {
+  display: none;
+}
+
+.mobile-nav-toggle[aria-expanded="true"] [data-menu-icon="close"] {
+  display: block;
+}
+
+.mobile-nav-panel {
+  position: absolute;
+  inset-inline: 0;
+  top: 100%;
+  z-index: 30;
+  border-bottom: 1px solid var(--color-rule);
+  background: var(--color-surface);
+  box-shadow: 0 18px 40px -28px rgb(14 26 43 / 0.35);
+}
+
+html.dark .mobile-nav-panel {
+  box-shadow: 0 18px 40px -22px rgb(0 0 0 / 0.7);
+}
+
+.mobile-nav-panel[hidden] {
+  display: none;
+}
+
+@media (min-width: 64rem) {
+  .mobile-nav-panel {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .mobile-nav-panel:not([hidden]) {
+    animation: mobile-nav-in 160ms ease-out both;
+  }
+}
+
+@keyframes mobile-nav-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
 .mobile-bar {
   position: fixed;
   inset-inline: 0;
