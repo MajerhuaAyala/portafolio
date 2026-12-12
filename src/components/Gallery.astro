@@ -3,15 +3,21 @@ import type { Dictionary } from "@/i18n/types"
 import type { PublicImage } from "@/lib/imageMeta"
 
 interface Props {
-  images: PublicImage[]
+  images: (PublicImage & { file?: string })[]
   alt: string
+  alts?: Record<string, string>
   heading: string
   lightbox: Dictionary["ui"]["lightbox"]
 }
 
-const { images, alt, heading, lightbox } = Astro.props
-const total = images.length
-const first = images[0]
+const { images, alt, alts, heading, lightbox } = Astro.props
+const items = images.map((image, index) => {
+  const file = image.file ?? image.src.split("/").pop() ?? ""
+  const itemAlt = alts?.[file]?.trim() || `${alt} ${index + 1}`
+  return { ...image, alt: itemAlt }
+})
+const total = items.length
+const first = items[0]
 ---
 
 <section class="mt-12" aria-labelledby="gallery-title" data-gallery>
@@ -20,20 +26,21 @@ const first = images[0]
   </h2>
   <ul class="mt-5 grid grid-cols-2 gap-3 md:grid-cols-3">
     {
-      images.map((image, index) => (
+      items.map((image, index) => (
         <li>
           <button
             type="button"
             class="block w-full rounded-[12px]"
             data-lightbox-open
             data-index={index}
-            aria-label={`${alt} ${index + 1}`}
+            aria-label={image.alt}
           >
             <img
               src={image.src}
-              alt={alt}
+              alt={image.alt}
               width={image.width}
               height={image.height}
+              sizes="(min-width: 72rem) 253px, (min-width: 64rem) calc((100vw - 24.5rem) / 3), (min-width: 48rem) calc((100vw - 3.5rem) / 3), calc((100vw - 2.75rem) / 2)"
               loading="lazy"
               decoding="async"
               class="aspect-[16/10] w-full rounded-[12px] border border-rule object-cover"
@@ -50,10 +57,11 @@ const first = images[0]
         <div class="lightbox-figure">
           <img
             data-lightbox-image
-            src={first.src}
-            alt={alt}
+            alt=""
             width={first.width}
             height={first.height}
+            loading="lazy"
+            decoding="async"
           />
           <div class="lightbox-controls">
             <button type="button" data-lightbox-prev disabled>
@@ -100,8 +108,17 @@ const first = images[0]
       if (width) image.width = Number(width)
       if (height) image.height = Number(height)
       if (counter) counter.textContent = `${index + 1} ${ofWord} ${buttons.length}`
+      const wasPrevFocused = document.activeElement === prev
+      const wasNextFocused = document.activeElement === next
       if (prev) prev.disabled = index === 0
       if (next) next.disabled = index === buttons.length - 1
+      if (wasPrevFocused && prev?.disabled) {
+        if (next && !next.disabled) next.focus()
+        else close?.focus()
+      } else if (wasNextFocused && next?.disabled) {
+        if (prev && !prev.disabled) prev.focus()
+        else close?.focus()
+      }
     }
 
     buttons.forEach((button, buttonIndex) => {

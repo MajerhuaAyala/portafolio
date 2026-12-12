@@ -94,7 +94,13 @@ export function parseRasterSize(buf: Uint8Array): RasterSize | null {
 export async function publicImage(assetPath: string): Promise<PublicImage> {
   const normalized = assetPath.replace(/^\//, "")
   const filePath = path.join(process.cwd(), "public", normalized)
-  const buf = await readFile(filePath)
+  let buf: Uint8Array
+  try {
+    buf = await readFile(filePath)
+  } catch (error) {
+    const reason = error instanceof Error ? error.message : String(error)
+    throw new Error(`Could not read image file: ${normalized} (${reason})`, { cause: error })
+  }
   const size = parseRasterSize(buf)
   if (!size || size.width < 1 || size.height < 1) {
     throw new Error(`Could not read image dimensions: ${normalized}`)

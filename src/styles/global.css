@@ -481,19 +481,28 @@ dialog.lightbox::backdrop {
   cursor: pointer;
 }
 
+.lightbox-controls button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
 .lightbox-controls button[data-lightbox-close] {
   background: #f3f5f8;
   color: #0e1a2b;
   box-shadow: none;
 }
 
-.band :focus-visible,
-.lightbox :focus-visible {
+.band :focus-visible {
   outline: 2px solid var(--color-paper);
   outline-offset: 5px;
   box-shadow:
     0 0 0 2px var(--color-paper),
     0 0 0 5px var(--color-focus);
+}
+
+.lightbox :focus-visible {
+  outline: 2px solid #f3f5f8;
+  outline-offset: 4px;
 }
 
 [data-theme-option][aria-checked="true"] {

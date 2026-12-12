@@ -48,6 +48,7 @@ function coverFor(project: Project): PublicImage {
               alt={project.coverAlt}
               width={cover.width}
               height={cover.height}
+              sizes="(min-width: 72rem) 520px, (min-width: 64rem) calc((100vw - 7rem) / 2), calc(100vw - 4rem)"
               loading="lazy"
               decoding="async"
               class="aspect-[16/10] w-full object-cover"

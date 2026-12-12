@@ -54,6 +54,8 @@ const photo = await publicImage("me.webp")
         alt={hero.photoAlt}
         width={photo.width}
         height={photo.height}
+        sizes="64px"
+        fetchpriority="high"
         class="size-16 shrink-0 rounded-full border border-rule object-cover"
       />
       <h2 id="facts-title" class="font-display text-xl font-semibold tracking-[-0.02em] text-ink">

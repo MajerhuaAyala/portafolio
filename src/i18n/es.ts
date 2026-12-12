@@ -113,6 +113,15 @@ export const es: Dictionary = {
         cover: 'projects/multicines/cartelera.webp',
         coverAlt: 'Cartelera de películas en Multicines',
         galleryDir: 'multicines',
+        galleryAlts: {
+          'asientos.webp': 'Mapa de selección de asientos de una sala en Multicines',
+          'cartelera.webp': 'Cartelera de películas en Multicines',
+          'dashboard.webp': 'Inicio personalizado con cartelera y estrenos en Multicines',
+          'pago.webp':
+            'Carrito de compra con resumen de entradas, snacks y total a pagar en Multicines',
+          'perfil.webp': 'Perfil de usuario e historial de compras en Multicines',
+          'reserve.webp': 'Selección de tipo y cantidad de entradas para una función en Multicines',
+        },
         featured: true,
       },
       {
@@ -138,6 +147,16 @@ export const es: Dictionary = {
         cover: 'projects/sev/subasta.webp',
         coverAlt: 'Listado de subastas en Rimac SEV',
         galleryDir: 'sev',
+        galleryAlts: {
+          'login.webp': 'Pantalla de inicio de sesión de supervisores en Rimac SEV',
+          'mapa.webp':
+            'Mapa de seguimiento en vivo y unidades cercanas para un caso de grúa en Rimac SEV',
+          'notificaciones.webp': 'Panel lateral de notificaciones de casos y subastas en Rimac SEV',
+          'panel.webp': 'Listado de casos de grúa con estados y acciones en Rimac SEV',
+          'subasta.webp': 'Listado de subastas en Rimac SEV',
+          'unidades.webp':
+            'Listado de unidades de auxilio con estado y última conexión GPS en Rimac SEV',
+        },
         featured: false,
       },
       {
@@ -165,6 +184,15 @@ export const es: Dictionary = {
         cover: 'projects/mad/1-panel-mad.webp',
         coverAlt: 'Listado de casos en Rimac UME',
         galleryDir: 'mad',
+        galleryAlts: {
+          '1-panel-mad.webp': 'Listado de casos en Rimac UME',
+          '2-asignar-unidad.webp':
+            'Detalle de caso y modal para reasignar unidad o médico en Rimac UME',
+          '3-mapa-mad.webp':
+            'Mapa de emergencia médica y búsqueda de unidades activas cercanas en Rimac UME',
+          '4-reporte-mad.webp':
+            'Sección de reportes y modal para exportar casos atendidos en Rimac UME',
+        },
         featured: false,
       },
       {
@@ -191,6 +219,12 @@ export const es: Dictionary = {
         cover: 'projects/medical/3-casos.webp',
         coverAlt: 'Casos en Medical',
         galleryDir: 'medical',
+        galleryAlts: {
+          '1-mapa-medical.webp': 'Mapa de monitoreo de ambulancias y unidades conectadas en Medical',
+          '2-medicinas.webp':
+            'Catálogo de medicamentos y carga masiva de lotes desde Excel en Medical',
+          '3-casos.webp': 'Casos en Medical',
+        },
         featured: false,
       },
       {
@@ -217,6 +251,12 @@ export const es: Dictionary = {
         cover: 'projects/firecity/1-panel.webp',
         coverAlt: 'Panel de monitoreo de incendios de Fire City',
         galleryDir: 'firecity',
+        galleryAlts: {
+          '1-panel.webp': 'Panel de monitoreo de incendios de Fire City',
+          '2-planos.webp':
+            'Plano interactivo del recinto con zona en alarma y alertas activas en Fire City',
+          '3-evento.webp': 'Historial de eventos de sensores y estado en vivo por zona en Fire City',
+        },
         featured: false,
       },
       {
@@ -242,6 +282,13 @@ export const es: Dictionary = {
         cover: 'projects/facturador/1-panel-facturador.webp',
         coverAlt: 'Panel de facturas de Facturador',
         galleryDir: 'facturador',
+        galleryAlts: {
+          '1-panel-facturador.webp': 'Panel de facturas de Facturador',
+          '2-upload-excel.webp':
+            'Modal para cargar un lote de facturas desde plantilla en Facturador',
+          '3-comprobantes.webp':
+            'Listado de comprobantes emitidos con estado, montos y descarga en Facturador',
+        },
         featured: false,
       },
       {
@@ -267,6 +314,14 @@ export const es: Dictionary = {
         cover: 'projects/tytroll/1-panel-tytroll.webp',
         coverAlt: 'Panel de operación de Tytroll',
         galleryDir: 'tytroll',
+        galleryAlts: {
+          '1-panel-tytroll.webp': 'Panel de operación de Tytroll',
+          '2-documentos.webp':
+            'Listado de documentos de proveedores con filtros y descarga en Tytroll',
+          '3-empresas.webp': 'Administración de empresas habilitadas en Tytroll',
+          '4-indicadores.webp':
+            'Tablero de indicadores de ingresos y eventualidades por sede en Tytroll',
+        },
         featured: false,
       },
     ],

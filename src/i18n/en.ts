@@ -115,6 +115,16 @@ export const en: Dictionary = {
         cover: 'projects/multicines/cartelera.webp',
         coverAlt: 'Movie listings on the Multicines billboard',
         galleryDir: 'multicines',
+        galleryAlts: {
+          'asientos.webp': 'Cinema auditorium seat selection map in Multicines',
+          'cartelera.webp': 'Movie listings on the Multicines billboard',
+          'dashboard.webp':
+            'Personalized home screen with movie listings and premieres in Multicines',
+          'pago.webp':
+            'Shopping cart with ticket summary, snacks option, and checkout total in Multicines',
+          'perfil.webp': 'User profile and purchase history in Multicines',
+          'reserve.webp': 'Ticket category and quantity selection for a showtime in Multicines',
+        },
         featured: true,
       },
       {
@@ -140,6 +150,16 @@ export const en: Dictionary = {
         cover: 'projects/sev/subasta.webp',
         coverAlt: 'Auction list in Rimac SEV',
         galleryDir: 'sev',
+        galleryAlts: {
+          'login.webp': 'Supervisor sign-in screen in Rimac SEV',
+          'mapa.webp':
+            'Live tracking map and nearby response units for a tow-truck case in Rimac SEV',
+          'notificaciones.webp': 'Notifications drawer for case and auction alerts in Rimac SEV',
+          'panel.webp': 'Tow-truck case list with statuses and actions in Rimac SEV',
+          'subasta.webp': 'Auction list in Rimac SEV',
+          'unidades.webp':
+            'Assistance units list with status and last GPS update in Rimac SEV',
+        },
         featured: false,
       },
       {
@@ -166,6 +186,15 @@ export const en: Dictionary = {
         cover: 'projects/mad/1-panel-mad.webp',
         coverAlt: 'Case list in Rimac UME',
         galleryDir: 'mad',
+        galleryAlts: {
+          '1-panel-mad.webp': 'Case list in Rimac UME',
+          '2-asignar-unidad.webp':
+            'Case details and modal to reassign a unit or doctor in Rimac UME',
+          '3-mapa-mad.webp':
+            'Medical emergency map and nearby active units search in Rimac UME',
+          '4-reporte-mad.webp':
+            'Reports section and export modal for attended cases in Rimac UME',
+        },
         featured: false,
       },
       {
@@ -191,6 +220,12 @@ export const en: Dictionary = {
         cover: 'projects/medical/3-casos.webp',
         coverAlt: 'Cases in Medical',
         galleryDir: 'medical',
+        galleryAlts: {
+          '1-mapa-medical.webp':
+            'Live ambulance monitoring map and connected units panel in Medical',
+          '2-medicinas.webp': 'Medication catalog with Excel batch upload modal in Medical',
+          '3-casos.webp': 'Cases in Medical',
+        },
         featured: false,
       },
       {
@@ -216,6 +251,12 @@ export const en: Dictionary = {
         cover: 'projects/firecity/1-panel.webp',
         coverAlt: 'Fire City fire-monitoring panel',
         galleryDir: 'firecity',
+        galleryAlts: {
+          '1-panel.webp': 'Fire City fire-monitoring panel',
+          '2-planos.webp':
+            'Interactive floor plan highlighting an alarm zone and active alerts in Fire City',
+          '3-evento.webp': 'Sensor event log and live status per zone in Fire City',
+        },
         featured: false,
       },
       {
@@ -241,6 +282,13 @@ export const en: Dictionary = {
         cover: 'projects/facturador/1-panel-facturador.webp',
         coverAlt: 'Facturador invoice panel',
         galleryDir: 'facturador',
+        galleryAlts: {
+          '1-panel-facturador.webp': 'Facturador invoice panel',
+          '2-upload-excel.webp':
+            'Modal to upload an invoice batch from a template in Facturador',
+          '3-comprobantes.webp':
+            'Issued invoices list with status, totals, and PDF actions in Facturador',
+        },
         featured: false,
       },
       {
@@ -266,6 +314,14 @@ export const en: Dictionary = {
         cover: 'projects/tytroll/1-panel-tytroll.webp',
         coverAlt: 'Tytroll operations panel',
         galleryDir: 'tytroll',
+        galleryAlts: {
+          '1-panel-tytroll.webp': 'Tytroll operations panel',
+          '2-documentos.webp':
+            'Provider documents list with filters and downloads in Tytroll',
+          '3-empresas.webp': 'Enabled companies management list in Tytroll',
+          '4-indicadores.webp':
+            'Dashboard of entry metrics and incident status by site in Tytroll',
+        },
         featured: false,
       },
     ],

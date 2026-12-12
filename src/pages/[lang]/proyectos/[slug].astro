@@ -26,7 +26,7 @@ if (!project || index < 0) throw new Error(`Missing project for slug "${slug}"`)
 const next = dict.projects.items[(index + 1) % dict.projects.items.length]
 const cover = await publicImage(project.cover)
 const nextCover = await publicImage(next.cover)
-const gallery = await getImages(project.galleryDir)
+const gallery = await getImages(project.galleryDir, project.cover)
 const description = stripMarks(project.summary).trim() || dict.meta.description
 const labels = dict.projects.labels
 ---
@@ -89,6 +89,8 @@ const labels = dict.projects.labels
         alt={project.coverAlt}
         width={cover.width}
         height={cover.height}
+        sizes="(min-width: 72rem) 784px, (min-width: 64rem) calc(100vw - 23rem), calc(100vw - 2rem)"
+        fetchpriority="high"
       />
 
       <div class="mt-10 min-w-0 space-y-10 lg:col-start-1 lg:row-start-3 lg:mt-0">
@@ -134,6 +136,7 @@ const labels = dict.projects.labels
             <Gallery
               images={gallery}
               alt={project.coverAlt}
+              alts={project.galleryAlts}
               heading={labels.gallery}
               lightbox={dict.ui.lightbox}
             />
@@ -151,6 +154,7 @@ const labels = dict.projects.labels
         alt={next.coverAlt}
         width={nextCover.width}
         height={nextCover.height}
+        sizes="64px"
         loading="lazy"
         decoding="async"
         class="size-16 shrink-0 rounded-[12px] border border-rule object-cover"

@@ -41,6 +41,8 @@ export interface Project {
   coverAlt: string;
   /** Folder under public/projects. */
   galleryDir: string;
+  /** Optional per-image alt text keyed by filename under public/projects/<galleryDir>/. */
+  galleryAlts?: Record<string, string>;
   featured: boolean;
 }
 
