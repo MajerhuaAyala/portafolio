@@ -120,6 +120,12 @@ export interface Dictionary {
     location: string;
   };
   footer: { rights: string };
+  notFound: {
+    title: string;
+    heading: string;
+    message: string;
+    backHome: string;
+  };
   ui: {
     language: string;
     languageNav: string;

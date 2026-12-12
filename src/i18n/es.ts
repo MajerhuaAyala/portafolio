@@ -544,6 +544,12 @@ export const es: Dictionary = {
   footer: {
     rights: '© Marcelino Majerhua Ayala. Todos los derechos reservados',
   },
+  notFound: {
+    title: 'Página no encontrada',
+    heading: 'Página no encontrada',
+    message: 'La dirección que buscas no existe o fue movida.',
+    backHome: 'Ir al inicio en español',
+  },
   ui: {
     language: 'Español',
     languageNav: 'Idioma',

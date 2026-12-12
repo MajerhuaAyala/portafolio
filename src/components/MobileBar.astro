@@ -19,15 +19,19 @@ const cvHref = withBase(dict.contact.cvFile)
 
 <script>
   const bar = document.querySelector<HTMLElement>("[data-mobile-bar]")
-  const contact = document.getElementById("contacto")
+  const contact = document.querySelector<HTMLElement>("#contacto, #contact")
+  const footer = document.getElementById("site-footer")
+  const targets = [contact, footer].filter((el): el is HTMLElement => el !== null)
 
-  if (bar && contact && "IntersectionObserver" in window) {
-    const observer = new IntersectionObserver(([entry]) => {
-      if (!entry) return
-      const hide = entry.isIntersecting
-      bar.toggleAttribute("hidden", hide)
-      document.body.classList.toggle("has-mobile-bar", !hide)
+  if (bar && targets.length > 0 && "IntersectionObserver" in window) {
+    const visible = new Set<Element>()
+    const observer = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        if (entry.isIntersecting) visible.add(entry.target)
+        else visible.delete(entry.target)
+      }
+      bar.toggleAttribute("hidden", visible.size > 0)
     })
-    observer.observe(contact)
+    for (const target of targets) observer.observe(target)
   }
 </script>

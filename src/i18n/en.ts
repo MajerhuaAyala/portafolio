@@ -18,7 +18,7 @@ export const en: Dictionary = {
     eyebrow: 'Backend Engineer · Lima, Peru',
     name: 'Marcelino Majerhua Ayala',
     headline: '==Ecommerce, payments, subscriptions, and ticketing== platforms on AWS.',
-    lead: '6+ years of experience. Currently at Trade (Ecuador), for brands such as KFC, Multicines, Xmart, and Pure Nature.',
+    lead: '6+ years of experience. Currently at Trade (Ecuador), building for brands such as KFC, Multicines, Xmart, and Pure Nature.',
     availability: 'Available for work',
     ctaCv: 'Download CV',
     ctaEmail: 'Contact me',
@@ -61,7 +61,7 @@ export const en: Dictionary = {
   },
   projects: {
     title: 'Projects',
-    intro: 'Seven products, with the result for the people running the business.',
+    intro: 'Seven products, with the outcome for the teams running the business.',
     featuredLabel: 'Featured',
     viewCase: 'View case',
     backToProjects: 'Back to projects',
@@ -86,17 +86,17 @@ export const en: Dictionary = {
         summary:
           'Cinefan subscriptions with ==billing, renewal, cancellation, and failed payments==.',
         challenge:
-          'Multicines needed to bill and renew Cinefan subscriptions, sell tickets and snacks against the Vista cinema system, limit fraud, and move customers onto the Masivo loyalty platform.',
+          'Multicines needed to bill and renew Cinefan subscriptions, sell tickets and snacks through the Vista cinema system, curb fraud, and migrate customers to the Masivo loyalty platform.',
         whatIDid: [
           'Built the Cinefan subscription service: billing, automatic renewal, cancellation, and failed-payment handling.',
-          'Extended the NestJS middleware on Amazon ECS that connects ticket sales, snacks, and payments to the Vista cinema system.',
-          'Added Kount anti-fraud to that flow.',
+          'Extended the NestJS middleware on Amazon ECS connecting ticket sales, snacks, and payments to the Vista cinema system.',
+          'Integrated Kount fraud prevention into that flow.',
           'Automated customer migration to the Masivo loyalty platform with Step Functions, using batch processing and retries.',
         ],
         results: [
           'Cinefan subscriptions cover billing, automatic renewal, cancellation, and failed payments.',
-          'Tickets, snacks, and payments connect to the Vista cinema system, with Kount anti-fraud.',
-          'Customer migration to Masivo runs in batches, with retries.',
+          'Tickets, snacks, and payments integrate with the Vista cinema system with Kount fraud prevention.',
+          'Customer migration to Masivo runs in batches with automatic retries.',
         ],
         technologies: [
           'AWS Lambda',
@@ -113,15 +113,15 @@ export const en: Dictionary = {
           'Masivo',
         ],
         cover: 'projects/multicines/cartelera.webp',
-        coverAlt: 'Movie listings on the Multicines billboard',
+        coverAlt: 'Multicines showtimes',
         galleryDir: 'multicines',
         galleryAlts: {
           'asientos.webp': 'Cinema auditorium seat selection map in Multicines',
-          'cartelera.webp': 'Movie listings on the Multicines billboard',
+          'cartelera.webp': 'Multicines showtimes',
           'dashboard.webp':
-            'Personalized home screen with movie listings and premieres in Multicines',
+            'Personalized home screen with showtimes and new releases in Multicines',
           'pago.webp':
-            'Shopping cart with ticket summary, snacks option, and checkout total in Multicines',
+            'Shopping cart with ticket summary, snack options, and checkout total in Multicines',
           'perfil.webp': 'User profile and purchase history in Multicines',
           'reserve.webp': 'Ticket category and quantity selection for a showtime in Multicines',
         },
@@ -133,30 +133,30 @@ export const en: Dictionary = {
         client: 'Rimac',
         sector: 'Assistance',
         role: 'Backend development for assistance and live tracking',
-        summary: 'The person who requests help ==follows the response vehicle on the map==.',
+        summary: 'Requesters ==track the response vehicle live on the map==.',
         challenge:
-          'Booking a replacement driver, renewing SOAT (mandatory traffic insurance in Peru), or requesting mechanical help was hard to see and hard to follow. The work had to cover the service auction, the live map, payment, and data from providers such as Salesforce.',
+          'Booking a replacement driver, renewing SOAT (mandatory traffic insurance in Peru), or requesting roadside mechanical assistance lacked visibility and was hard to track. The system had to coordinate provider bidding, live map tracking, payments, and data from external providers such as Salesforce.',
         whatIDid: [
-          'I took part in the service auction and in showing progress to the person who requested it.',
-          'I worked on assigning the case to the nearest assistance vehicle.',
-          'I connected the live map, payments, alerts, and data from providers such as Salesforce.',
+          'Contributed to the provider bidding flow and live status tracking for requesters.',
+          'Worked on dispatching each case to the nearest assistance vehicle.',
+          'Connected live map tracking, payments, notifications, and data from providers such as Salesforce.',
         ],
         results: [
-          'The service is hired through an auction, and the person who requested it can follow the progress.',
-          'The case goes to the nearest assistance vehicle.',
-          'That person can watch the vehicle on the map while it is on the way.',
+          'Services are assigned through provider bidding, with progress visible to the requester.',
+          'Each case is dispatched to the nearest assistance vehicle.',
+          'Requesters can track the vehicle on the map while it is en route.',
         ],
         technologies: ['AWS Lambda', 'NestJS', 'DynamoDB', 'Google Maps', 'Firebase'],
         cover: 'projects/sev/subasta.webp',
-        coverAlt: 'Auction list in Rimac SEV',
+        coverAlt: 'Service bidding list in Rimac SEV',
         galleryDir: 'sev',
         galleryAlts: {
           'login.webp': 'Supervisor sign-in screen in Rimac SEV',
           'mapa.webp':
             'Live tracking map and nearby response units for a tow-truck case in Rimac SEV',
-          'notificaciones.webp': 'Notifications drawer for case and auction alerts in Rimac SEV',
+          'notificaciones.webp': 'Notifications drawer for case and bidding alerts in Rimac SEV',
           'panel.webp': 'Tow-truck case list with statuses and actions in Rimac SEV',
-          'subasta.webp': 'Auction list in Rimac SEV',
+          'subasta.webp': 'Service bidding list in Rimac SEV',
           'unidades.webp':
             'Assistance units list with status and last GPS update in Rimac SEV',
         },
@@ -168,19 +168,19 @@ export const en: Dictionary = {
         client: 'Rimac',
         sector: 'Healthcare',
         role: 'Backend development for medical emergencies',
-        summary: 'The case goes to the ==nearest response unit==, and the team follows it on the map.',
+        summary: 'Cases are dispatched to the ==nearest response unit==, tracked live on the map.',
         challenge:
-          'Medical emergencies, including critical cases, depended on slow coordination between providers and response units. The service had to be auctioned, priority had to be kept, and the nearest unit had to be chosen and followed on the map.',
+          'Medical emergencies, including critical cases, relied on slow coordination between providers and response units. The platform needed to route requests through provider bidding, respect case priority, assign the nearest unit, and track it on a live map.',
         whatIDid: [
-          'I took part in auctioning the emergency and in marking the case priority.',
-          'I worked on assigning and reassigning the nearest unit when the situation changes.',
-          'I set up map tracking for the response vehicle.',
-          'I connected alerts, payments, and data from providers such as Salesforce.',
+          'Contributed to the emergency bidding flow and case prioritization.',
+          'Worked on assigning and reassigning the nearest unit when conditions change.',
+          'Implemented live map tracking for the response vehicle.',
+          'Connected notifications, payments, and data from providers such as Salesforce.',
         ],
         results: [
-          'The case is offered to providers and can be marked with a priority.',
+          'Cases are offered to providers and can be flagged by priority.',
           'A nearby unit is assigned and can be reassigned if the situation changes.',
-          'The team follows the response vehicle on the map during care.',
+          'The team tracks the response vehicle on the map throughout the response.',
         ],
         technologies: ['AWS Lambda', 'NestJS', 'DynamoDB', 'Google Maps', 'Firebase'],
         cover: 'projects/mad/1-panel-mad.webp',
@@ -193,7 +193,7 @@ export const en: Dictionary = {
           '3-mapa-mad.webp':
             'Medical emergency map and nearby active units search in Rimac UME',
           '4-reporte-mad.webp':
-            'Reports section and export modal for attended cases in Rimac UME',
+            'Reports section and export modal for handled cases in Rimac UME',
         },
         featured: false,
       },
@@ -203,18 +203,18 @@ export const en: Dictionary = {
         client: '',
         sector: 'Healthcare',
         role: 'Backend development for medical operations',
-        summary: 'Prices, ambulances, and cases sit in ==one system== so the response is more orderly.',
+        summary: 'Pricing, ambulances, and cases live in ==one system== for a more coordinated response.',
         challenge:
-          'Care was split across prices, ambulances, cases, and notifications, and that slowed the response. Patient data is sensitive and has to stay current across the map, the cases, and the providers.',
+          'Operations were split across pricing, ambulances, cases, and notifications, which slowed down the response. Patient data is sensitive and must stay up to date across the map, cases, and providers.',
         whatIDid: [
-          'I worked on bringing prices, doctors, cases, and clients into one system.',
-          'I set up live ambulance monitoring and a notice when a case is assigned.',
-          'I made reports and provider assignment available in that same system.',
+          'Worked on consolidating pricing, doctors, cases, and clients into a single system.',
+          'Set up live ambulance monitoring and notifications when a case is assigned.',
+          'Added reporting and provider assignment within the same system.',
         ],
         results: [
-          'Prices, doctors, cases, and clients live in one system.',
-          'Ambulances are tracked as they move, and cases are announced when they are assigned.',
-          'The operation reads reports and assigns providers from the same system.',
+          'Pricing, doctors, cases, and clients are managed in one system.',
+          'Ambulances are tracked in real time, and notifications go out when a case is assigned.',
+          'Operations staff review reports and assign providers from the same system.',
         ],
         technologies: ['AWS Lambda', 'NestJS', 'Amazon RDS', 'Firebase', 'ECS'],
         cover: 'projects/medical/3-casos.webp',
@@ -234,18 +234,18 @@ export const en: Dictionary = {
         client: 'IoTecnova',
         sector: 'Safety',
         role: 'Backend development for fire monitoring',
-        summary: 'The site gets an alert ==as soon as== smoke, fire, or humidity looks wrong.',
+        summary: 'Sites get an alert ==the moment== smoke, fire, or abnormal humidity is detected.',
         challenge:
-          'Late detection of smoke, fire, or humidity in a home or a shop can cause serious damage and put people at risk. The sensors still have to be useful around interference, dropped connections, and many devices at once.',
+          'Late detection of smoke, fire, or abnormal humidity in a home or business can cause serious damage and put people at risk. Sensors must remain reliable despite interference, dropped connections, and multiple active devices.',
         whatIDid: [
-          'I built live monitoring for smoke, fire, and humidity.',
-          'I set up an alert at the moment an anomaly is detected, plus an automatic response.',
-          'I connected other devices, user access, and settings that can change per site.',
+          'Built real-time monitoring for smoke, fire, and humidity.',
+          'Implemented instant anomaly alerts and an automated response.',
+          'Integrated additional devices, user access controls, and per-site configuration.',
         ],
         results: [
-          'The person in charge sees sensor status as it happens.',
-          'An anomaly triggers an alert as soon as it is detected.',
-          'The system can notify and include other devices without a manual check.',
+          'Site operators see sensor status in real time.',
+          'Anomalies trigger an alert the moment they are detected.',
+          'The system sends alerts and can coordinate additional devices without manual checks.',
         ],
         technologies: ['AWS IoT Core', 'Lambda', 'DynamoDB', 'SNS', 'Firebase'],
         cover: 'projects/firecity/1-panel.webp',
@@ -261,22 +261,22 @@ export const en: Dictionary = {
       },
       {
         slug: 'facturador',
-        title: 'Facturador',
+        title: 'Invoicing System (Facturador)',
         client: '',
         sector: 'Invoicing',
         role: 'Backend development for invoice processing',
-        summary: 'An Excel template becomes ==PDF invoices==, with progress in view.',
+        summary: 'An Excel template turns into ==PDF invoices==, with live progress in view.',
         challenge:
-          'Turning invoices from an Excel template into PDFs was slow and hard to control, especially with a large batch. The person uploading the file needed to see real progress and know the result had been stored.',
+          'Converting invoices from an Excel template into PDFs was slow and hard to track, especially in large batches. Uploaders needed live progress updates and confirmation that the output was stored.',
         whatIDid: [
-          'I worked on uploading invoices from an Excel template and on processing them.',
-          'I made progress visible while a batch is processed.',
-          'I stored each invoice as a PDF, with a history, a notice when the batch finishes, and a backup.',
+          'Worked on uploading invoices from an Excel template and processing them in batches.',
+          'Exposed real-time progress while a batch is being processed.',
+          'Stored each invoice as a PDF with processing history, completion notifications, and batch backups.',
         ],
         results: [
-          'The team uploads a template and watches progress while invoices are processed.',
-          'Each invoice is stored as a PDF, with a history of what was processed.',
-          'People are notified when a batch finishes, and backups are kept so a batch can be recovered.',
+          'The team uploads a template and tracks progress while invoices are processed.',
+          'Each invoice is stored as a PDF alongside a history of processed batches.',
+          'Users receive a notification when a batch finishes, with backups kept for recovery.',
         ],
         technologies: ['NestJS', 'Python', 'AWS Lambda', 'DynamoDB', 'S3'],
         cover: 'projects/facturador/1-panel-facturador.webp',
@@ -299,14 +299,14 @@ export const en: Dictionary = {
         role: 'Registration and logistics',
         summary: 'Registration and logistics for ==Rimac Seguros==, deployed on AWS.',
         challenge:
-          'Rimac Seguros needed a registration and logistics system. At Kibernet the work was to build it and deploy it on AWS.',
+          'Rimac Seguros needed a registration and logistics system. At Kibernet, the goal was to build it and deploy it on AWS.',
         whatIDid: [
           'Developed the Tytroll registration and logistics system with Python, Django, and Kafka.',
           'Deployed it on AWS with Docker and Kubernetes.',
           'Implemented RESTful APIs and unit and integration tests with pytest.',
         ],
         results: [
-          'Rimac Seguros has a registration and logistics system.',
+          'Rimac Seguros operates a registration and logistics system.',
           'The system runs on AWS, packaged with Docker and Kubernetes.',
           'The APIs are covered by unit and integration tests.',
         ],
@@ -318,7 +318,7 @@ export const en: Dictionary = {
           '1-panel-tytroll.webp': 'Tytroll operations panel',
           '2-documentos.webp':
             'Provider documents list with filters and downloads in Tytroll',
-          '3-empresas.webp': 'Enabled companies management list in Tytroll',
+          '3-empresas.webp': 'Authorized companies management list in Tytroll',
           '4-indicadores.webp':
             'Dashboard of entry metrics and incident status by site in Tytroll',
         },
@@ -341,9 +341,9 @@ export const en: Dictionary = {
         summary:
           'Ecommerce, payments, and ticketing platform for KFC, Multicines, Xmart, Pure Nature, El Corral, Independiente del Valle, and Liga.',
         achievements: [
-          'Shipped Multicines Cinefan subscriptions (billing, automatic renewal, cancellation, and failed payments), connected tickets, snacks, and payments to Vista, and added Kount anti-fraud plus customer migration to Masivo.',
-          'Integrated six payment gateways for Xmart and other brands, with charges, reversals, cancellations, and webhooks, and masked card data in logs.',
-          'Developed ticket sales for Independiente del Valle and Liga, with a seat map, reservations, purchase limits, personalized tickets, and push notifications.',
+          'Built Multicines Cinefan subscriptions (billing, automatic renewal, cancellation, and failed payments), connected tickets, snacks, and payments to Vista, integrated Kount fraud prevention, and automated customer migration to Masivo.',
+          'Integrated six payment gateways for Xmart and other brands—covering charges, reversals, cancellations, and webhooks—and masked card data in logs.',
+          'Built ticket sales for Independiente del Valle and Liga with seat maps, reservations, purchase limits, personalized tickets, and push notifications.',
           'Integrated Pure Nature orders with SAP through OAuth and status synchronization, connected KFC and Multicines to the Masivo rewards platform, and supported transactional and notification microservices in PHP (Laravel).',
           'Worked on a platform of ==30+ services and applications==: serverless API gateways, catalog synchronization, order distribution, fulfillment, web and mobile apps, and self-service kiosks.',
         ],
@@ -386,7 +386,7 @@ export const en: Dictionary = {
         achievements: [
           'Developed the Excel and PDF reporting module for the ==Rimac Seguros== Legal Management system.',
           'Implemented CI/CD and infrastructure as code.',
-          'Participated in technical candidate selection and in training new team members.',
+          'Participated in technical hiring and onboarding new team members.',
         ],
         technologies: [
           'Python',
@@ -405,7 +405,7 @@ export const en: Dictionary = {
         end: '2024-05',
         location: 'Lima, Peru',
         summary:
-          'Asisten SOS, a real-time health consultation platform, from a monolith to microservices on AWS.',
+          'Asisten SOS, a real-time health consultation platform migrated from a monolith to microservices on AWS.',
         achievements: [
           'Built Asisten SOS, a real-time health consultation platform, and led its migration from a monolith to microservices on AWS.',
           'Improved resilience and error handling by ==40%== and reduced deployment times by more than 29% through CI/CD.',
@@ -435,7 +435,7 @@ export const en: Dictionary = {
       {
         name: 'Payments and integrations',
         description:
-          'Charges, reversals, and anti-fraud on the gateways and systems each brand already uses.',
+          'Charges, reversals, and fraud prevention across the gateways and systems each brand already uses.',
         tools: [
           'Deuna',
           'Credibanco',
@@ -478,7 +478,7 @@ export const en: Dictionary = {
       },
       {
         name: 'Automated delivery',
-        description: 'Integration, deployment, and infrastructure that can be repeated from one environment to the next.',
+        description: 'Repeatable integration, deployment, and infrastructure across environments.',
         tools: [
           'Docker',
           'Kubernetes',
@@ -513,22 +513,22 @@ export const en: Dictionary = {
   about: {
     title: 'About',
     paragraphs: [
-      'I am Marcelino Majerhua Ayala, a Backend Engineer with 6+ years of experience building ecommerce, payments, subscriptions, and ticketing platforms on AWS. At Trade (Ecuador) I build serverless services and payment integrations for brands such as KFC, Multicines, Xmart, and Pure Nature.',
-      'I prioritize code quality, data security, and good practices to deliver reliable, maintainable software. I hold a Bachelor of Science in Systems Engineering from the Universidad Nacional de San Cristóbal de Huamanga, in Ayacucho, Peru.',
+      'I am Marcelino Majerhua Ayala, a Backend Engineer with 6+ years of experience building ecommerce, payments, subscriptions, and ticketing platforms on AWS. At Trade (Ecuador), I build serverless services and payment integrations for brands such as KFC, Multicines, Xmart, and Pure Nature.',
+      'I prioritize code quality, data security, and engineering best practices to deliver reliable, maintainable software. I hold a Bachelor of Science in Systems Engineering from the Universidad Nacional de San Cristóbal de Huamanga, in Ayacucho, Peru.',
     ],
     valuesTitle: 'How I work',
     values: [
       {
         title: 'Code quality',
-        text: 'I look after the code so the software stays reliable and maintainable.',
+        text: 'I focus on code quality to deliver reliable, maintainable software.',
       },
       {
         title: 'Data security',
         text: 'I protect sensitive information, including masking card data in logs.',
       },
       {
-        title: 'Good practices',
-        text: 'I apply hexagonal architecture, DDD, SOLID, and automated tests.',
+        title: 'Best practices',
+        text: 'I apply Hexagonal Architecture, DDD, SOLID principles, and automated testing.',
       },
     ],
   },
@@ -543,6 +543,12 @@ export const en: Dictionary = {
   },
   footer: {
     rights: '© Marcelino Majerhua Ayala. All rights reserved',
+  },
+  notFound: {
+    title: 'Page not found',
+    heading: 'Page not found',
+    message: 'The page you are looking for does not exist or has been moved.',
+    backHome: 'Go to English home',
   },
   ui: {
     language: 'English',

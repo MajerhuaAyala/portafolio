@@ -189,13 +189,28 @@ body {
   }
 }
 
+@media (max-width: 767px) {
+  .cv-chip {
+    height: auto;
+    min-height: 2.75rem;
+  }
+}
+
 .link-quiet {
+  display: inline-flex;
+  align-items: center;
+  padding-block: 0.625rem;
+  margin-block: -0.625rem;
   font-family: var(--font-display), ui-sans-serif, sans-serif;
   font-weight: 600;
   letter-spacing: -0.02em;
   color: var(--color-ink);
   text-decoration: underline;
   text-underline-offset: 0.22em;
+}
+
+.link-quiet.mt-6 {
+  margin-top: calc(1.5rem - 0.625rem);
 }
 
 .chip {
@@ -346,6 +361,32 @@ html.js .hl.is-drawn {
   }
 }
 
+@media (forced-colors: active) {
+  .hl,
+  html.js .hl,
+  html.js .hl:not(.is-drawn),
+  html.js .hl.is-drawn {
+    color: inherit;
+    background-image: none;
+    -webkit-background-clip: border-box;
+    background-clip: border-box;
+    -webkit-text-fill-color: currentColor;
+  }
+}
+
+@media print {
+  .hl,
+  html.js .hl,
+  html.js .hl:not(.is-drawn),
+  html.js .hl.is-drawn {
+    color: inherit;
+    background-image: none;
+    -webkit-background-clip: border-box;
+    background-clip: border-box;
+    -webkit-text-fill-color: currentColor;
+  }
+}
+
 .mobile-nav-toggle[aria-expanded="true"] {
   background: var(--color-surface);
 }
@@ -410,6 +451,10 @@ html.dark .mobile-nav-panel {
   padding: 0.75rem 1rem calc(0.75rem + env(safe-area-inset-bottom));
 }
 
+.mobile-bar[hidden] {
+  display: none;
+}
+
 @media (min-width: 768px) {
   .mobile-bar {
     display: none;
@@ -417,6 +462,10 @@ html.dark .mobile-nav-panel {
 }
 
 @media (max-width: 767px) {
+  html {
+    scroll-padding-bottom: calc(5.5rem + env(safe-area-inset-bottom));
+  }
+
   body.has-mobile-bar {
     padding-bottom: calc(5rem + env(safe-area-inset-bottom));
   }
