@@ -6,6 +6,7 @@ import { getDictionary, locales, type Locale } from "@/i18n"
 import { publicImage } from "@/lib/imageMeta"
 import { stripMarks } from "@/lib/marked"
 import { localePath } from "@/lib/paths"
+import { sectionId } from "@/lib/sections"
 import Layout from "@/layouts/Layout.astro"
 
 export function getStaticPaths() {
@@ -40,7 +41,7 @@ const labels = dict.projects.labels
 >
   <article class="shell py-10 md:py-16">
     <p>
-      <a class="kicker underline underline-offset-4" href={`${localePath(locale)}#proyectos`}>
+      <a class="kicker underline underline-offset-4" href={`${localePath(locale)}#${sectionId(locale, "projects")}`}>
         <span aria-hidden="true">← </span>{dict.projects.backToProjects}
       </a>
     </p>

@@ -43,11 +43,7 @@ body {
   overflow-wrap: break-word;
 }
 
-#proyectos,
-#experiencia,
-#habilidades,
-#sobre-mi,
-#contacto {
+main section[id] {
   scroll-margin-top: 5.5rem;
 }
 
