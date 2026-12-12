@@ -1,15 +1,18 @@
 ---
 import type { Dictionary } from "@/i18n/types"
+import { sectionId, sectionTitleId } from "@/lib/sections"
 
 interface Props {
   about: Dictionary["about"]
 }
 
 const { about } = Astro.props
+const anchorId = sectionId(Astro.params.lang, "about")
+const headingId = sectionTitleId(Astro.params.lang, "about")
 ---
 
-<section id="sobre-mi" class="shell py-16 md:py-24">
-  <h2 class="font-display text-[clamp(1.75rem,3vw,2.5rem)] font-semibold tracking-[-0.02em] text-ink">
+<section id={anchorId} class="shell py-16 md:py-24" aria-labelledby={headingId}>
+  <h2 id={headingId} class="font-display text-[clamp(1.75rem,3vw,2.5rem)] font-semibold tracking-[-0.02em] text-ink">
     {about.title}
   </h2>
   <div class="mt-8 grid items-start gap-10 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)]">

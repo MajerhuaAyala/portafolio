@@ -37,10 +37,10 @@ const options = [
     aria-label={theme.label}
     hidden
   >
-    <ul>
+    <ul role="none">
       {
         options.map((option) => (
-          <li>
+          <li role="none">
             <button
               type="button"
               class="theme-option block w-full px-3 py-2 text-left font-body text-ink"
@@ -61,6 +61,7 @@ const options = [
   const media = window.matchMedia("(prefers-color-scheme: dark)")
   const menu = document.getElementById("themes-menu")
   const toggle = document.getElementById("theme-toggle-btn")
+  const root = toggle?.parentElement
   const options = document.querySelectorAll<HTMLButtonElement>("[data-theme-option]")
 
   const preference = () => {
@@ -83,11 +84,24 @@ const options = [
     })
   }
 
+  const menuItems = () =>
+    menu ? [...menu.querySelectorAll<HTMLButtonElement>("[data-theme-option]")] : []
+
   const setOpen = (open: boolean) => {
     if (!menu || !toggle) return
     menu.classList.toggle("hidden", !open)
     menu.toggleAttribute("hidden", !open)
     toggle.setAttribute("aria-expanded", open ? "true" : "false")
+    if (!open) return
+    const items = menuItems()
+    const checked = items.find((item) => item.getAttribute("aria-checked") === "true")
+    ;(checked ?? items[0])?.focus()
+  }
+
+  const closeAndReturnFocus = () => {
+    if (!toggle || toggle.getAttribute("aria-expanded") !== "true") return
+    setOpen(false)
+    toggle.focus()
   }
 
   apply()
@@ -101,7 +115,40 @@ const options = [
 
   document.addEventListener("click", () => setOpen(false))
   document.addEventListener("keydown", (event) => {
-    if (event.key === "Escape") setOpen(false)
+    if (event.key === "Escape") closeAndReturnFocus()
+  })
+
+  menu?.addEventListener("keydown", (event) => {
+    const items = menuItems()
+    const index = items.findIndex((item) => item === document.activeElement)
+    if (items.length === 0 || index < 0) return
+
+    let next = index
+    switch (event.key) {
+      case "ArrowDown":
+        next = (index + 1) % items.length
+        break
+      case "ArrowUp":
+        next = (index - 1 + items.length) % items.length
+        break
+      case "Home":
+        next = 0
+        break
+      case "End":
+        next = items.length - 1
+        break
+      default:
+        return
+    }
+    event.preventDefault()
+    items[next]?.focus()
+  })
+
+  root?.addEventListener("focusout", (event) => {
+    if (!root || !toggle || toggle.getAttribute("aria-expanded") !== "true") return
+    const next = event.relatedTarget
+    if (next instanceof Node && root.contains(next)) return
+    setOpen(false)
   })
 
   options.forEach((option) => {
@@ -114,7 +161,7 @@ const options = [
         /* ignore storage failures */
       }
       apply()
-      setOpen(false)
+      closeAndReturnFocus()
     })
   })
 </script>

@@ -1,16 +1,19 @@
 ---
 import type { Dictionary } from "@/i18n/types"
+import { sectionId, sectionTitleId } from "@/lib/sections"
 
 interface Props {
   skills: Dictionary["skills"]
 }
 
 const { skills } = Astro.props
+const anchorId = sectionId(Astro.params.lang, "skills")
+const headingId = sectionTitleId(Astro.params.lang, "skills")
 const lastGroupSpansRow = skills.groups.length % 2 === 1
 ---
 
-<section id="habilidades" class="shell py-16 md:py-24">
-  <h2 class="font-display text-[clamp(1.75rem,3vw,2.5rem)] font-semibold tracking-[-0.02em] text-ink">
+<section id={anchorId} class="shell py-16 md:py-24" aria-labelledby={headingId}>
+  <h2 id={headingId} class="font-display text-[clamp(1.75rem,3vw,2.5rem)] font-semibold tracking-[-0.02em] text-ink">
     {skills.title}
   </h2>
   <p class="mt-3 max-w-2xl font-body text-lg leading-relaxed text-pretty text-slate">{skills.intro}</p>

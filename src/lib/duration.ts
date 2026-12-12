@@ -20,13 +20,13 @@ export function parseYearMonth(value: string): { year: number; month: number } {
 
 /**
  * Months from `start` through `end`, counting the start month.
- * A null end uses the build date (year and month of `now`).
+ * A null end uses the UTC year and month of `now`.
  */
 export function monthsBetween(start: string, end: string | null, now: Date = new Date()): number {
   const from = parseYearMonth(start)
   const to = end
     ? parseYearMonth(end)
-    : { year: now.getFullYear(), month: now.getMonth() + 1 }
+    : { year: now.getUTCFullYear(), month: now.getUTCMonth() + 1 }
 
   return Math.max(0, (to.year - from.year) * 12 + (to.month - from.month) + 1)
 }

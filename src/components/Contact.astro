@@ -1,6 +1,7 @@
 ---
 import type { Dictionary } from "@/i18n/types"
 import { withBase } from "@/lib/paths"
+import { sectionId, sectionTitleId } from "@/lib/sections"
 
 interface Props {
   hero: Dictionary["hero"]
@@ -9,11 +10,13 @@ interface Props {
 
 const { hero, contact } = Astro.props
 const cvHref = withBase(contact.cvFile)
+const anchorId = sectionId(Astro.params.lang, "contact")
+const headingId = sectionTitleId(Astro.params.lang, "contact")
 ---
 
-<section id="contacto" class="band bg-ink text-paper">
+<section id={anchorId} class="band bg-ink text-paper" aria-labelledby={headingId}>
   <div class="shell py-16 md:py-28">
-    <h2 class="max-w-4xl font-display text-[clamp(2.25rem,6vw,4.5rem)] font-extrabold leading-[0.95] tracking-[-0.02em] text-balance">
+    <h2 id={headingId} class="max-w-4xl font-display text-[clamp(2.25rem,6vw,4.5rem)] font-extrabold leading-[0.95] tracking-[-0.02em] text-balance">
       {contact.title}
     </h2>
     <p class="mt-6 max-w-2xl font-body text-lg leading-relaxed text-pretty">{contact.text}</p>

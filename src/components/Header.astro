@@ -2,6 +2,7 @@
 import { type Locale } from "@/i18n"
 import type { Dictionary } from "@/i18n/types"
 import { localePath, withBase } from "@/lib/paths"
+import { sectionIds } from "@/lib/sections"
 import FileDownload from "./icons/FileDownload.astro"
 import ThemeToggle from "./ThemeToggle.astro"
 
@@ -14,13 +15,14 @@ interface Props {
 const { locale, dict, alternatePath = "" } = Astro.props
 const cvHref = withBase(dict.contact.cvFile)
 const homeHref = localePath(locale)
+const ids = sectionIds(locale)
 
 const links = [
-  { href: `${homeHref}#proyectos`, label: dict.nav.projects },
-  { href: `${homeHref}#experiencia`, label: dict.nav.experience },
-  { href: `${homeHref}#habilidades`, label: dict.nav.skills },
-  { href: `${homeHref}#sobre-mi`, label: dict.nav.about },
-  { href: `${homeHref}#contacto`, label: dict.nav.contact },
+  { href: `${homeHref}#${ids.projects}`, label: dict.nav.projects },
+  { href: `${homeHref}#${ids.experience}`, label: dict.nav.experience },
+  { href: `${homeHref}#${ids.skills}`, label: dict.nav.skills },
+  { href: `${homeHref}#${ids.about}`, label: dict.nav.about },
+  { href: `${homeHref}#${ids.contact}`, label: dict.nav.contact },
 ]
 
 const localeLinks = [
