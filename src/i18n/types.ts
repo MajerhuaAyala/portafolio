@@ -115,7 +115,6 @@ export interface Dictionary {
     text: string;
     email: string;
     linkedinUrl: string;
-    githubUrl: string;
     cvFile: string;
     location: string;
   };

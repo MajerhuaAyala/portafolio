@@ -537,7 +537,6 @@ export const es: Dictionary = {
     text: 'Si buscas a alguien que se haga cargo del backend y trabaje con el equipo, escríbeme.',
     email: 'marcelino.majerhua@gmail.com',
     linkedinUrl: 'https://linkedin.com/in/majerhua',
-    githubUrl: 'https://github.com/MajerhuaAyala',
     cvFile: 'cv/marcelino-majerhua-ayala-cv-es.pdf',
     location: 'Lima, Perú',
   },
